@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\ContactMeta;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreContactMetaRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return auth()->check();
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'key' => 'required|string|max:'.ContactMeta::MAX_KEY_LENGTH,
+            'value' => 'required|string|max:'.ContactMeta::MAX_VALUE_LENGTH,
+        ];
+    }
+}
